@@ -164,11 +164,7 @@ def model():
     global device, sam, dice_loss_fn, test_images, test_masks
     files = request.files.getlist("files")
     use_3d = request.form.get("use_3d")
-
-    if use_3d == "False":
-        print("false")
-        return
-    print("true")
+    
     first_file = files[0].filename
     folder_name = os.path.dirname(first_file)
     saved_files = []
